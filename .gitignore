@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+src/bin/
+src/obj/
+src/lib/
+*.user
+*.suo
+*.userprefs
+*.pdb
+TestResults/
