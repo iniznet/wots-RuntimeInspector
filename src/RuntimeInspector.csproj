@@ -56,14 +56,14 @@
     <Compile Include="RuntimeInspectorPlugin.cs" />
     <Compile Include="RuntimeInspectorService.cs" />
   </ItemGroup>
-  <PropertyGroup>
-    <GamePluginsPath>D:\Games\WarOnTheSea\BepInEx\plugins</GamePluginsPath>
-  </PropertyGroup>
-  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(GamePluginsPath)' != ''">
     <Exec Command="taskkill /F /IM WarOnTheSea.exe 2&gt;nul || exit 0" IgnoreExitCode="true" />
     <Exec Command="ping 127.0.0.1 -n 3 &gt; nul" Condition="Exists('$(GamePluginsPath)\$(AssemblyName).dll')" />
     <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(GamePluginsPath)" ContinueOnError="true" Retries="3" RetryDelayMilliseconds="1000" />
     <Message Importance="High" Text="Deployed $(AssemblyName).dll to $(GamePluginsPath)" />
+  </Target>
+  <Target Name="DeployToGameSkipped" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(GamePluginsPath)' == ''">
+    <Message Importance="High" Text="Skipping deploy because GamePluginsPath is not set. Use /p:GamePluginsPath=... or WOTS_GAME_PLUGINS_PATH." />
   </Target>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
